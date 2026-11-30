@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/clean/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+salida.txt
