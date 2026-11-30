@@ -13,8 +13,8 @@ Pipeline de datos y dashboard interactivo sobre la inflación en México. Proces
 
 ## Datos
 
-- Fuente: [INEGI, INPC base 2ª quincena de julio 2018](https://www.inegi.org.mx/programas/inpc/2018/), conjunto de datos abiertos mensual.
-- Cobertura nacional, de enero de 2003 a julio de 2024: 7 conceptos × 259 meses = 1,813 filas.
+- Fuente: [INEGI, INPC base 2ª quincena de julio 2018](https://www.inegi.org.mx/programas/inpc/2018a/), conjunto de datos abiertos mensual.
+- Cobertura nacional, de enero de 2003 a octubre de 2026: 7 conceptos × 286 meses = 2,002 filas. Desde agosto de 2024 el INEGI actualizó la canasta con índices encadenados y mantiene la misma base, por lo que la serie es continua (agosto 2024: 4.99 % anual, igual que lo publicado).
 - Conceptos: INPC general, Subyacente, No subyacente, Mercancías, Servicios, Agropecuarios, Energéticos y tarifas autorizadas por el gobierno.
 - El diccionario de datos del INEGI describe `VALOR` como variación porcentual anual, pero los datos traen el índice. El pipeline usa el índice y calcula las variaciones por su cuenta. La variación anual de julio 2024 sale en 5.57 %, coherente con la cifra publicada por el INEGI.
 
@@ -48,7 +48,7 @@ pip install -r requirements.txt
 mkdir data\raw, data\clean
 ```
 
-1. Descarga el CSV mensual del INPC desde la página del INEGI (pestaña "Datos abiertos") y coloca `conjunto_de_datos_inpc_mensual.csv` en `data\raw`.
+1. Descarga el CSV mensual del INPC desde la página del INEGI (pestaña "Datos abiertos") y coloca el archivo `conjunto_de_datos_inpc_mensual.csv` en `data\raw` con el nombre `inpc_vigente.csv`.
 2. Ajusta la ruta de Java 17 en `env.ps1` y cárgalo:
 
 ```powershell
@@ -68,6 +68,6 @@ Python · PySpark 3.5 · pandas · Parquet · Streamlit · Altair
 
 ## Pendientes
 
-- Actualizar los datos hasta el último mes publicado por el INEGI.
 - Automatizar la descarga del CSV.
 - Resumen en lenguaje natural del último dato generado con IA.
+

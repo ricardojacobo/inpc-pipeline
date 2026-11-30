@@ -5,11 +5,13 @@ spark = SparkSession.builder.master("local[*]").appName("limpieza-inpc").getOrCr
 spark.sparkContext.setLogLevel("ERROR")
 
 df = spark.read.csv(
-    "data/raw/conjunto_de_datos_inpc_mensual.csv",
+    "data/raw/inpc_vigente.csv",
     header=True,
-    inferSchema=True,
+    inferSchema=False,
     encoding="UTF-8",
 )
+
+df = df.withColumn("FECHA", F.to_date("FECHA", "dd/MM/yyyy")).withColumn("VALOR", F.col("VALOR").cast("double"))
 
 jerarquia = F.split(F.regexp_replace("CONCEPTO", "^.*complementarios, ", ""), ", ")
 nombre = F.element_at(jerarquia, -1)
@@ -40,3 +42,4 @@ pdf.to_parquet("data/clean/inpc_limpio.parquet", index=False)
 print("Parquet guardado:", pdf.shape)
 
 spark.stop()
+
